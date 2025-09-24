@@ -1,0 +1,35 @@
+<div class="auth-container login-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1><?php e($title); ?></h1>
+        </div>
+        
+        <form method="POST" class="auth-form" action="<?php echo url('auth/login'); ?>">
+            <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
+            
+            <div class="form-group">
+                <label for="email">Adresse email</label>
+                <input type="email" id="email" name="email" required 
+                       value="<?php echo escape(post('email', '')); ?>"
+                       placeholder="">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required
+                       placeholder="">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full">
+                <i class="fas fa-sign-in-alt"></i>
+                Se connecter
+            </button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Pas encore de compte ? 
+                <a class="link-black" href="<?php echo url('auth/register'); ?>">Créer un compte</a>
+            </p>
+        </div>
+    </div>
+</div> 
